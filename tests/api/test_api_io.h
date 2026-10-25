@@ -12,6 +12,7 @@ Builder test_io_vs_cull_dist();
 Builder test_io_vs_clip_cull_dist();
 Builder test_io_vs_layer();
 Builder test_io_vs_viewport();
+Builder test_io_vs_view_index();
 
 Builder test_io_ps_interpolate_centroid();
 Builder test_io_ps_interpolate_sample();
@@ -22,6 +23,7 @@ Builder test_io_ps_export_depth_greater();
 Builder test_io_ps_export_stencil();
 Builder test_io_ps_builtins();
 Builder test_io_ps_fully_covered();
+Builder test_io_ps_view_index();
 
 Builder test_io_gs_basic_point();
 Builder test_io_gs_basic_line();

@@ -225,6 +225,48 @@ Builder test_io_vs_viewport() {
   return builder;
 }
 
+Builder test_io_vs_view_index() {
+  Builder builder;
+  auto entryPoint = setupTestFunction(builder, ShaderStage::eVertex);
+
+  builder.add(Op::Label());
+
+  auto inDef = builder.add(Op::DclInputBuiltIn(ScalarType::eU32, entryPoint, BuiltIn::eViewIndex));
+  builder.add(Op::Semantic(inDef, 0u, "SV_ViewID"));
+  builder.add(Op::DebugName(inDef, "v0"));
+
+  auto outDef = builder.add(Op::DclOutputBuiltIn(ScalarType::eU32, entryPoint, BuiltIn::eLayerIndex));
+  builder.add(Op::Semantic(outDef, 0u, "SV_RenderTargetArrayIndex"));
+  builder.add(Op::DebugName(outDef, "o0"));
+
+  builder.add(Op::OutputStore(outDef, SsaDef(),
+    builder.add(Op::InputLoad(ScalarType::eU32, inDef, SsaDef()))));
+
+  builder.add(Op::Return());
+  return builder;
+}
+
+Builder test_io_ps_view_index() {
+  Builder builder;
+  auto entryPoint = setupTestFunction(builder, ShaderStage::ePixel);
+
+  builder.add(Op::Label());
+
+  auto inDef = builder.add(Op::DclInputBuiltIn(ScalarType::eU32, entryPoint, BuiltIn::eViewIndex, InterpolationMode::eFlat));
+  builder.add(Op::Semantic(inDef, 0u, "SV_ViewID"));
+  builder.add(Op::DebugName(inDef, "v0"));
+
+  auto outDef = builder.add(Op::DclOutput(ScalarType::eU32, entryPoint, 0u, 0u));
+  builder.add(Op::Semantic(outDef, 0u, "SV_TARGET"));
+  builder.add(Op::DebugName(outDef, "o0"));
+
+  builder.add(Op::OutputStore(outDef, SsaDef(),
+    builder.add(Op::InputLoad(ScalarType::eU32, inDef, SsaDef()))));
+
+  builder.add(Op::Return());
+  return builder;
+}
+
 Builder test_io_ps_interpolate_centroid() {
   Builder builder;
   auto entryPoint = setupTestFunction(builder, ShaderStage::ePixel);

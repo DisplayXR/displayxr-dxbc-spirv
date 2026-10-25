@@ -985,6 +985,12 @@ void SpirvBuilder::emitDclBuiltInIoVar(const ir::Op& op) {
         return spv::BuiltInViewportIndex;
       }
 
+      case ir::BuiltIn::eViewIndex: {
+        /* Core since SPIR-V 1.3; no SPV_KHR_multiview extension needed */
+        enableCapability(spv::CapabilityMultiView);
+        return spv::BuiltInViewIndex;
+      }
+
       case ir::BuiltIn::eTessControlPointCountIn:
         return spv::BuiltInPatchVertices;
 

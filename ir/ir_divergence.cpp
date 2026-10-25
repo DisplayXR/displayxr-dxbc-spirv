@@ -534,6 +534,7 @@ Scope DivergenceAnalysis::determineScopeForBuiltIn(const Op& op) {
     case BuiltIn::eTessFactorOuter:
     case BuiltIn::eLayerIndex:
     case BuiltIn::eViewportIndex:
+    case BuiltIn::eViewIndex:
     case BuiltIn::eIsFrontFace:
       return Scope::eQuad;
 

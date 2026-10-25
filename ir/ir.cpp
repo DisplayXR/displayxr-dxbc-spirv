@@ -568,6 +568,7 @@ std::ostream& operator << (std::ostream& os, const BuiltIn& builtIn) {
     case BuiltIn::eGlobalThreadId:      return os << "GlobalThreadId";
     case BuiltIn::eLocalThreadId:       return os << "LocalThreadId";
     case BuiltIn::eLocalThreadIndex:    return os << "LocalThreadIndex";
+    case BuiltIn::eViewIndex:           return os << "ViewIndex";
     case BuiltIn::ePointSize:           return os << "PointSize";
     case BuiltIn::eTessFactorLimit:     return os << "TessFactorLimit";
     case BuiltIn::ePointCoord:          return os << "PointCoord";

@@ -58,6 +58,7 @@ void enumerateLoweringTests(std::vector<NamedTest>& result, const char* category
   ADD_TEST(test_io_vs_clip_cull_dist);
   ADD_TEST(test_io_vs_layer);
   ADD_TEST(test_io_vs_viewport);
+  ADD_TEST(test_io_vs_view_index);
 
   ADD_TEST(test_io_ps_interpolate_centroid);
   ADD_TEST(test_io_ps_interpolate_sample);
@@ -68,6 +69,7 @@ void enumerateLoweringTests(std::vector<NamedTest>& result, const char* category
   ADD_TEST(test_io_ps_export_stencil);
   ADD_TEST(test_io_ps_builtins);
   ADD_TEST(test_io_ps_fully_covered);
+  ADD_TEST(test_io_ps_view_index);
 
   ADD_TEST(test_io_gs_basic_point);
   ADD_TEST(test_io_gs_basic_line);
